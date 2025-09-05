@@ -1,0 +1,67 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Dépendance du plugin Gradle
+        classpath 'com.android.tools.build:gradle:8.1.1' // Version mise à jour
+        // Autres dépendances
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0' // Exemple pour Kotlin
+    }
+}
+
+// Le reste de votre configuration
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // Le plugin Gradle Flutter doit être appliqué après les plugins Android et Kotlin.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader("UTF-8") { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty("flutter.versionCode")
+if (flutterVersionCode == null) {
+    flutterVersionCode = "1"
+}
+
+def flutterVersionName = localProperties.getProperty("flutter.versionName")
+if (flutterVersionName == null) {
+    flutterVersionName = "1.0"
+}
+
+android {
+    namespace = "com.example.test"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21 // Mis à jour pour Java 21
+        targetCompatibility = JavaVersion.VERSION_21 // Mis à jour pour Java 21
+    }
+
+    defaultConfig {
+        applicationId = "com.example.test"
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutterVersionCode.toInteger()
+        versionName = flutterVersionName
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
